@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content%}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for new in news %}
+                <div class="col">
+                    <div class="card h-100">
+                        {% if new.image %}
+                        <img src="{{ new.image.url }}" class="card-img-top" alt="...">
+                        {% else %}
+                        <img src="https://www.shutterstock.com/image-vector/image-not-found-failure-network-260nw-2330163829.jpg" class="card-img-top" alt="...">
+                        {% endif %}
+                        <div class="card-body">
+                            <a href="{% url 'detail' new.id %}">
+                                <h5 class="card-title">{{ new.title }}</h5>
+                            </a>
+                            <p class="card-text">{{ new.text|truncatewords:10 }}</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-muted">{{ new.updated }}</small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+{% endblock content%}
+
+
+
+
+

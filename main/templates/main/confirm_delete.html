@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+
+{% block main %}
+
+<p> <b>  {{  book.name }}  </b> siz rostdan ham shu yangilikni ochirmoqchimisiz </p>
+<form method="post">
+
+  {% csrf_token  %}
+  <button type="submit" class="btn btn-danger"  >Ha</button>
+
+</form>
+
+<a href="{% url 'detail' new.id %}" class="btn btn-succes">ortga</a>
+{% endblock main %}
